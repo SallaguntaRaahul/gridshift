@@ -1,0 +1,52 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: gridshift, POSTGRES_PASSWORD: gridshift, POSTGRES_DB: gridshift_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U gridshift" --health-interval 5s --health-retries 10
+    env:
+      GRIDSHIFT_TEST_DATABASE_URL: postgresql+psycopg://gridshift:gridshift@localhost:5432/gridshift_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { enable-cache: true }
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check src tests scripts && uv run ruff format --check src tests scripts
+      - name: Type-check
+        run: uv run mypy src
+      - name: Unit + integration tests with coverage
+        run: uv run pytest -m "not eval" --cov --cov-report=term-missing --cov-report=xml --cov-fail-under=70
+      - name: Eval gate (frozen real-data backtest)
+        run: uv run pytest -m eval -v
+      - name: Dependency audit
+        run: uvx pip-audit --strict -r <(uv export --frozen --no-dev --no-hashes --no-emit-project)
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t gridshift:ci . && docker build -t gridshift-web:ci web

@@ -15,3 +15,4 @@ web/node_modules/
 web/dist/
 .DS_Store
 data/.metadata_never_index
+web/*.tsbuildinfo

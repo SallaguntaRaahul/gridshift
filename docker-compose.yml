@@ -1,9 +1,20 @@
+# One-command start: `docker compose up --build`
+#   web     http://localhost:8080   (dashboard)
+#   api     http://localhost:8000   (REST, OpenAPI at /docs)
+#   worker  ingests EIA-930 + weather, trains, publishes forecasts daily (first run ~5-10 min)
+x-app: &app
+  build: .
+  environment:
+    GRIDSHIFT_DATABASE_URL: postgresql+psycopg://gridshift:${POSTGRES_PASSWORD:-gridshift}@db:5432/gridshift
+  depends_on:
+    db: { condition: service_healthy }
+
 services:
   db:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: gridshift
-      POSTGRES_PASSWORD: gridshift  # local-only default; override via env in any shared deployment
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gridshift}  # local-only default
       POSTGRES_DB: gridshift
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
@@ -11,5 +22,21 @@ services:
       test: ["CMD-SHELL", "pg_isready -U gridshift"]
       interval: 5s
       retries: 10
+
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+
+  worker:
+    <<: *app
+    command: ["gridshift", "--regions", "CISO,ERCO,PJM,MISO,NYIS", "worker"]
+    volumes: [workdata:/app/data]
+
+  web:
+    build: ./web
+    ports: ["8080:80"]
+    depends_on: [api]
+
 volumes:
   pgdata:
+  workdata:
