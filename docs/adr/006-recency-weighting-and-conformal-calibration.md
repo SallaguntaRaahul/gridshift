@@ -26,7 +26,7 @@ Diagnosis: CISO's mean intensity fell from 169 kg/MWh (2025) to 115 (2026), driv
 | plain LightGBM (first run, CISO only) | 26.9 | 55.7% | +10.3 | — | — | — | — | — | — |
 
 - Recency weighting alone does not fix coverage: 53–70% against an 80% target. In PJM it has the lowest MAE, but its intervals are badly overconfident.
-- C and D are within ±0.3 MAE of each other in ERCO and PJM. C was chosen because it is best or tied in all three regions and its calibration is statistically valid (the offsets are computed for the same model they're applied to).
+- C and D are within ±0.3 MAE of each other in ERCO and PJM. C was chosen because it has the best CISO MAE, is within 0.6 of the best MAE elsewhere while being calibrated (~79–80% coverage everywhere), and its calibration is statistically valid (the offsets are computed for the same model they're applied to).
 - D refits on the newest 6 weeks too, which should help under drift, but then the calibration offsets belong to a different model, and it came out slightly worse in CISO.
 
 ## Consequences
