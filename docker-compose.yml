@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gridshift
+      POSTGRES_PASSWORD: gridshift  # local-only default; override via env in any shared deployment
+      POSTGRES_DB: gridshift
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gridshift"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:
