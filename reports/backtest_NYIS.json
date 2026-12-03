@@ -1,0 +1,272 @@
+{
+  "period": [
+    "2025-12-01",
+    "2026-11-29"
+  ],
+  "refits": 12,
+  "seconds": 103.6,
+  "forecast": {
+    "lgbm_quantile": {
+      "all": {
+        "n": 17438,
+        "mae": 13.873152913716408,
+        "rmse": 18.340414617134414,
+        "mape_pct": 7.786151270811219,
+        "bias": 0.7228837113813454,
+        "pinball": 4.52511482960741,
+        "coverage_p10_p90": 0.797453836449134,
+        "interval_width": 45.8032247342379
+      },
+      "h01_12": {
+        "n": 4352,
+        "mae": 11.481868855097382,
+        "rmse": 14.88700071618139,
+        "mape_pct": 4.757699828822023,
+        "bias": 0.31813043690335074,
+        "pinball": 3.746799964286293,
+        "coverage_p10_p90": 0.8278952205882353,
+        "interval_width": 41.137841756051344
+      },
+      "h13_24": {
+        "n": 4367,
+        "mae": 14.38986417367124,
+        "rmse": 19.158247114588054,
+        "mape_pct": 9.881253059932634,
+        "bias": 0.9946295752739869,
+        "pinball": 4.710041021478883,
+        "coverage_p10_p90": 0.7957407831463247,
+        "interval_width": 47.263155333599734
+      },
+      "h25_48": {
+        "n": 8719,
+        "mae": 14.807937883424772,
+        "rmse": 19.449573776959912,
+        "mape_pct": 8.248418865999172,
+        "bias": 0.7888054986171598,
+        "pinball": 4.82098059563273,
+        "coverage_p10_p90": 0.7831173299690332,
+        "interval_width": 47.400681987782434
+      }
+    },
+    "profile_7d": {
+      "all": {
+        "n": 17438,
+        "mae": 20.820604617373952,
+        "rmse": 26.75853268828536,
+        "mape_pct": 10.574417682031408,
+        "bias": 0.016754816176410697,
+        "pinball": 6.626590779311911,
+        "coverage_p10_p90": 0.7890239706388348,
+        "interval_width": 65.45932550908091
+      },
+      "h01_12": {
+        "n": 4352,
+        "mae": 18.451204568926165,
+        "rmse": 23.692770740498283,
+        "mape_pct": 7.614160550016249,
+        "bias": -0.04490195440454268,
+        "pinball": 5.918625977625247,
+        "coverage_p10_p90": 0.8308823529411765,
+        "interval_width": 65.45979115939
+      },
+      "h13_24": {
+        "n": 4367,
+        "mae": 22.003843679864307,
+        "rmse": 28.21623301076821,
+        "mape_pct": 13.022401276311898,
+        "bias": -0.016810970958799742,
+        "pinball": 6.975145989164848,
+        "coverage_p10_p90": 0.7700938859629036,
+        "interval_width": 65.45886145821189
+      },
+      "h25_48": {
+        "n": 8719,
+        "mae": 21.410629164334544,
+        "rmse": 27.442386338912414,
+        "mape_pct": 10.825902334205633,
+        "bias": 0.06434193144052157,
+        "pinball": 6.805386766869269,
+        "coverage_p10_p90": 0.7776121114806744,
+        "interval_width": 65.45932550908093
+      }
+    },
+    "seasonal_naive": {
+      "all": {
+        "n": 17438,
+        "mae": 21.415115910377324,
+        "rmse": 28.268033249902054,
+        "mape_pct": 10.842051585883375,
+        "bias": 0.15360533126761922,
+        "pinball": 6.947602503782577,
+        "coverage_p10_p90": 0.7988874870971442,
+        "interval_width": 68.94120155678321
+      },
+      "h01_12": {
+        "n": 4352,
+        "mae": 16.22582614349723,
+        "rmse": 21.120520818160557,
+        "mape_pct": 6.724675895325362,
+        "bias": 0.09799052449702413,
+        "pinball": 5.399567937450779,
+        "coverage_p10_p90": 0.9000459558823529,
+        "interval_width": 68.95179904016516
+      },
+      "h13_24": {
+        "n": 4367,
+        "mae": 23.40275743746368,
+        "rmse": 30.70168857347251,
+        "mape_pct": 13.633827136278216,
+        "bias": 0.14249935146530132,
+        "pinball": 7.488888170062403,
+        "coverage_p10_p90": 0.7682619647355163,
+        "interval_width": 68.93064047419146
+      },
+      "h25_48": {
+        "n": 8719,
+        "mae": 23.009766502953998,
+        "rmse": 30.0566343391135,
+        "mape_pct": 11.498908470472688,
+        "bias": 0.1869274384889005,
+        "pinball": 7.449179740625333,
+        "coverage_p10_p90": 0.7637343732079367,
+        "interval_width": 68.94120155678323
+      }
+    }
+  },
+  "skill_vs_seasonal_naive": 0.3521794151488219,
+  "skill_vs_profile_7d": 0.3336815539861977,
+  "scheduler": [
+    {
+      "model": "lgbm_quantile",
+      "duration_h": 1,
+      "jobs": 361,
+      "reduction_vs_now_pct": 3.917667173095918,
+      "reduction_vs_2am_pct": 4.693312507755376,
+      "fixed_2am_vs_now_pct": -0.8138414575814323,
+      "oracle_vs_now_pct": 7.4052636425195555,
+      "oracle_capture_pct": 52.90381763859766,
+      "worse_than_now_pct": 19.94459833795014
+    },
+    {
+      "model": "lgbm_quantile",
+      "duration_h": 2,
+      "jobs": 361,
+      "reduction_vs_now_pct": 4.306367496605546,
+      "reduction_vs_2am_pct": 4.3209713953417666,
+      "fixed_2am_vs_now_pct": -0.015263427053135992,
+      "oracle_vs_now_pct": 7.134633928817113,
+      "oracle_capture_pct": 60.35863282644292,
+      "worse_than_now_pct": 16.343490304709142
+    },
+    {
+      "model": "lgbm_quantile",
+      "duration_h": 4,
+      "jobs": 361,
+      "reduction_vs_now_pct": 4.980928125440364,
+      "reduction_vs_2am_pct": 3.780942783873198,
+      "fixed_2am_vs_now_pct": 1.2471389517689446,
+      "oracle_vs_now_pct": 7.103153325851375,
+      "oracle_capture_pct": 70.12277360412108,
+      "worse_than_now_pct": 14.40443213296399
+    },
+    {
+      "model": "lgbm_quantile",
+      "duration_h": 8,
+      "jobs": 361,
+      "reduction_vs_now_pct": 5.1132382867216,
+      "reduction_vs_2am_pct": 2.076597682630821,
+      "fixed_2am_vs_now_pct": 3.10103665949949,
+      "oracle_vs_now_pct": 6.363207576510566,
+      "oracle_capture_pct": 80.35630183740744,
+      "worse_than_now_pct": 12.742382271468145
+    },
+    {
+      "model": "profile_7d",
+      "duration_h": 1,
+      "jobs": 361,
+      "reduction_vs_now_pct": 1.5904522599035409,
+      "reduction_vs_2am_pct": 2.384884538396048,
+      "fixed_2am_vs_now_pct": -0.8138414575814323,
+      "oracle_vs_now_pct": 7.4052636425195555,
+      "oracle_capture_pct": 21.477321222859302,
+      "worse_than_now_pct": 36.84210526315789
+    },
+    {
+      "model": "profile_7d",
+      "duration_h": 2,
+      "jobs": 361,
+      "reduction_vs_now_pct": 1.9791956336539074,
+      "reduction_vs_2am_pct": 1.994154684361471,
+      "fixed_2am_vs_now_pct": -0.015263427053135992,
+      "oracle_vs_now_pct": 7.134633928817113,
+      "oracle_capture_pct": 27.740675322665766,
+      "worse_than_now_pct": 31.024930747922436
+    },
+    {
+      "model": "profile_7d",
+      "duration_h": 4,
+      "jobs": 361,
+      "reduction_vs_now_pct": 3.315883012297982,
+      "reduction_vs_2am_pct": 2.094870000291593,
+      "fixed_2am_vs_now_pct": 1.2471389517689446,
+      "oracle_vs_now_pct": 7.103153325851375,
+      "oracle_capture_pct": 46.68184481151603,
+      "worse_than_now_pct": 28.80886426592798
+    },
+    {
+      "model": "profile_7d",
+      "duration_h": 8,
+      "jobs": 361,
+      "reduction_vs_now_pct": 4.0475287588591975,
+      "reduction_vs_2am_pct": 0.9767824822168314,
+      "fixed_2am_vs_now_pct": 3.10103665949949,
+      "oracle_vs_now_pct": 6.363207576510566,
+      "oracle_capture_pct": 63.608309334437486,
+      "worse_than_now_pct": 24.653739612188367
+    },
+    {
+      "model": "seasonal_naive",
+      "duration_h": 1,
+      "jobs": 361,
+      "reduction_vs_now_pct": 0.46524617016258096,
+      "reduction_vs_2am_pct": 1.2687619172633169,
+      "fixed_2am_vs_now_pct": -0.8138414575814323,
+      "oracle_vs_now_pct": 7.4052636425195555,
+      "oracle_capture_pct": 6.282641545551886,
+      "worse_than_now_pct": 46.26038781163435
+    },
+    {
+      "model": "seasonal_naive",
+      "duration_h": 2,
+      "jobs": 361,
+      "reduction_vs_now_pct": 1.1003074001521784,
+      "reduction_vs_2am_pct": 1.1154005788516108,
+      "fixed_2am_vs_now_pct": -0.015263427053135992,
+      "oracle_vs_now_pct": 7.134633928817113,
+      "oracle_capture_pct": 15.422058246155867,
+      "worse_than_now_pct": 40.443213296398895
+    },
+    {
+      "model": "seasonal_naive",
+      "duration_h": 4,
+      "jobs": 361,
+      "reduction_vs_now_pct": 2.043762230719348,
+      "reduction_vs_2am_pct": 0.8066837461664367,
+      "fixed_2am_vs_now_pct": 1.2471389517689446,
+      "oracle_vs_now_pct": 7.103153325851375,
+      "oracle_capture_pct": 28.77260474275884,
+      "worse_than_now_pct": 35.73407202216066
+    },
+    {
+      "model": "seasonal_naive",
+      "duration_h": 8,
+      "jobs": 361,
+      "reduction_vs_now_pct": 3.1084283203147156,
+      "reduction_vs_2am_pct": 0.007628214544719292,
+      "fixed_2am_vs_now_pct": 3.10103665949949,
+      "oracle_vs_now_pct": 6.363207576510566,
+      "oracle_capture_pct": 48.85002230304897,
+      "worse_than_now_pct": 29.6398891966759
+    }
+  ]
+}

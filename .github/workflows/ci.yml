@@ -32,7 +32,9 @@ jobs:
       - name: Eval gate (frozen real-data backtest)
         run: uv run pytest -m eval -v
       - name: Dependency audit
-        run: uvx pip-audit --strict -r <(uv export --frozen --no-dev --no-hashes --no-emit-project)
+        run: |
+          uv export --frozen --no-dev --no-hashes --no-emit-project > /tmp/req.txt
+          uvx --python 3.12 pip-audit --strict --disable-pip --no-deps -r /tmp/req.txt
 
   web:
     runs-on: ubuntu-latest

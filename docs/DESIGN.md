@@ -287,6 +287,16 @@ The example numbers are illustrative shapes, not results. Errors follow RFC 9457
 - Average intensity is accepted for v1 (ADR-001).
 - No hosted deployment in v1.
 
+## Outcome vs success metrics (measured 2026-12-03, see `reports/`)
+| Metric | Target | Measured | Met? |
+|---|---|---|---|
+| MAE vs seasonal-naive | Beat in ≥4 of 5 BAs | Beat in **5 of 5** (−12.7% to −47.0%) | ✅ |
+| P10–P90 coverage | 75–85% | 78.7–80.1% | ✅ (after ADR-006; raw was 53–70%) |
+| `/schedule` p95, warm, local | < 50 ms | 4.2 ms single-client; 264 ms at 32 concurrent clients (queueing) | ✅ at nominal load |
+| Throughput, one host | ≥ 200 RPS | 373 (schedule) / 445 (forecast) req/s, 2 workers | ✅ |
+| Backtested CO₂ cut vs run-now | Report honestly | 0.1–5.9% for 4 h jobs (62–70% of oracle outside CISO); 59.5% vs fixed 02:00 in CISO | Reported |
+| Time to first answer | ≤ 5 commands | `git clone`, `cd`, `docker compose up --build`, open the browser | ✅ (first worker run downloads ~450 MB) |
+
 ## Change log (design changes forced by reality)
 - **M1, data source:** the six-month CSVs have no CO₂, so we switched to the per-BA workbook, which needs no API key (ADR-001 revised).
 - **M1, publication lag measured:** the workbook served around 17:12 UTC on day D holds CO₂ through local D-1 and the demand forecast through local D. The availability rules in `ml/availability.py` encode exactly this.
@@ -294,4 +304,6 @@ The example numbers are illustrative shapes, not results. Errors follow RFC 9457
 - **M2, calibration:** the first backtest under-covered (56 % vs 80 %) and was biased under drift, so we added recency weighting and split-conformal calibration (ADR-006).
 - **M2, eval fixture:** grown from 60 days to 24 months after the gate showed a cold-start weakness.
 - **M2, feature:** weather *deltas* against the reference day were added, so the model sees "tomorrow vs the day being copied".
+- **M3, the "run-now" baseline is arrival-time dependent:** the scheduler backtest showed CISO gains near 0% against run-now (jobs arrive at 10:00 PST, already clean) but 59.5% against a fixed 02:00 start. Both comparisons are now reported.
+- **M4, build:** uv is installed via pip in the image, because BuildKit metadata lookups to ghcr.io timed out locally. The web build uses Node 22.
 - **M1, migrations:** we use plain-SQL migrations with a `schema_migrations` table instead of Alembic, because one schema file doesn't justify an ORM migration tool.

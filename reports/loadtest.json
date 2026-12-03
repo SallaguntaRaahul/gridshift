@@ -1,0 +1,54 @@
+{
+  "setup": "uvicorn --workers 2, Postgres 16 in Docker, load generator (scripts/loadtest.py, closed loop) on the same Apple M3 Pro laptop; forecasts served from the in-process TTL cache after warm-up. Generator and server share CPU, so throughput is a lower bound.",
+  "env": {
+    "python": "3.12.7",
+    "machine": "arm64",
+    "system": "Darwin"
+  },
+  "results": [
+    {
+      "endpoint": "POST /v1/schedule",
+      "concurrency": 1,
+      "seconds": 10.0,
+      "requests": 3789,
+      "errors": 0,
+      "rps": 378.8,
+      "p50_ms": 2.36,
+      "p95_ms": 4.19,
+      "p99_ms": 6.27
+    },
+    {
+      "endpoint": "GET /v1/forecast/{ba}",
+      "concurrency": 1,
+      "seconds": 10.0,
+      "requests": 5006,
+      "errors": 0,
+      "rps": 500.6,
+      "p50_ms": 1.76,
+      "p95_ms": 3.18,
+      "p99_ms": 5.3
+    },
+    {
+      "endpoint": "POST /v1/schedule",
+      "concurrency": 32,
+      "seconds": 20.1,
+      "requests": 7486,
+      "errors": 0,
+      "rps": 373.3,
+      "p50_ms": 53.2,
+      "p95_ms": 263.78,
+      "p99_ms": 446.84
+    },
+    {
+      "endpoint": "GET /v1/forecast/{ba}",
+      "concurrency": 32,
+      "seconds": 20.1,
+      "requests": 8923,
+      "errors": 0,
+      "rps": 444.5,
+      "p50_ms": 48.6,
+      "p95_ms": 210.91,
+      "p99_ms": 340.24
+    }
+  ]
+}
