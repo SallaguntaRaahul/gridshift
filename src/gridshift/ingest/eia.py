@@ -58,9 +58,7 @@ class DownloadResult:
     last_modified: pd.Timestamp | None
 
 
-def download_workbook(
-    ba: str, url_template: str, raw_dir: Path, timeout_s: float = 300.0
-) -> DownloadResult:
+def download_workbook(ba: str, url_template: str, raw_dir: Path, timeout_s: float = 300.0) -> DownloadResult:
     """Download ``{ba}.xlsx`` if the server copy is newer than ours (If-Modified-Since).
 
     Writes to a temp file and renames, so a failed download never corrupts the last good copy.

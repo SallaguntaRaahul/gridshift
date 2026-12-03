@@ -20,6 +20,7 @@ def pg_url() -> Iterator[str]:
     # the context manager below already removes the container.
     os.environ.setdefault("TESTCONTAINERS_RYUK_DISABLED", "true")
     from testcontainers.postgres import PostgresContainer
+
     try:
         with PostgresContainer("postgres:16-alpine", driver="psycopg") as pg:
             yield pg.get_connection_url()

@@ -240,11 +240,11 @@ The example numbers are illustrative shapes, not results. Errors follow RFC 9457
 
 - **Why ML instead of rules?** A rule like "run at 2 a.m." ignores solar and wind variability. A last-day lookup (the seasonal-naive baseline) is a reasonable rule-based approach, and it's included as a baseline the model **must beat**. The ML has to earn its place against it in the backtest.
 - **Why not an LLM?** The task is numeric regression over structured time series. An LLM would add cost, latency and non-determinism for no accuracy gain. Skipping it is a deliberate *Are Right A Lot / Frugality* call (ADR-003).
-- **Model:** one LightGBM model per BA per quantile (α = 0.1, 0.5, 0.9), with horizons 1–48 h encoded as a feature (direct multi-horizon). Alternatives are in the stack table. Cost is $0 on CPU.
+- **Model:** one LightGBM model per BA per quantile (α = 0.1, 0.5, 0.9), with horizons 1–48 h encoded as a feature (direct multi-horizon). It predicts the *residual* against a 7-day same-hour profile. *M2 update:* recency weights (180-day half-life) plus split-conformal calibration on the last 42 days, because raw quantiles covered only 56% (ADR-006). Alternatives are in the stack table. Cost is $0 on CPU.
 - **Features, all availability-aware:** intensity lags at ≥ the data lag (the last observed hour, same hour 1/2/7 days before issue), rolling 7-day hourly profile, hour-of-day, day-of-week, holiday, EIA day-ahead demand forecast, weather forecast *as issued* (wind100, shortwave, temperature), and horizon.
 - **Leakage control (the core of this project):** each training row is built with `as_of = issue_time` and only includes data whose *publication time* ≤ issue_time. The publication lag is modeled explicitly from EIA's stated release schedule (CO₂ for day D around 4 p.m. ET on D+1). The backtest uses expanding-window, weekly refits and never shuffles.
 - **Evaluation:** MAE, MAPE, pinball loss, P10–P90 coverage per BA and horizon bucket (1–12, 13–24, 25–48 h), compared with the two baselines. The scheduler backtest simulates one job per day (durations of 2/4/8 h, a 24 h deadline) and measures the actual CO₂ of the chosen window against run-now and against an oracle with perfect foresight.
-- **Evals in CI:** a frozen 60-day fixture for one BA runs the full pipeline in CI. The build fails if MAE regresses more than 10 % against a committed baseline JSON, or if the model fails to beat seasonal-naive on the fixture.
+- **Evals in CI:** a frozen fixture for one BA runs the full pipeline in CI. The build fails if MAE regresses more than 10 % against a committed baseline JSON, if the model fails to beat seasonal-naive, or if coverage leaves 60–95 %. *M2 update:* the planned 60-day fixture was too short, because the model needs more than 6 months of history to beat naive (cold start, ADR-006). The fixture is now 24 months of real CISO data (1.1 MB of Parquet).
 - **Guardrails:** forecasts are clipped to physical bounds (0 to 1,200 kg/MWh); quantiles are sorted to prevent crossing; when data is stale beyond 72 h the API returns `stale: true` and falls back to the 7-day profile, labelled as such; input validation rejects windows beyond the forecast horizon.
 - **Cost/latency budget:** training < 1 min per BA and inference < 1 s per BA, both on CPU. Request path: no model call (precomputed), < 50 ms p95.
 
@@ -256,6 +256,7 @@ The example numbers are illustrative shapes, not results. Errors follow RFC 9457
 - [ADR-003](adr/003-no-llm.md) No LLM in v1
 - [ADR-004](adr/004-postgres-only-no-queue-no-redis.md) Postgres only: no Kafka, Redis or Timescale
 - [ADR-005](adr/005-availability-aware-backtesting.md) Availability-aware, rolling-origin backtesting
+- [ADR-006](adr/006-recency-weighting-and-conformal-calibration.md) Recency weighting + split-conformal calibration (added in M2)
 
 ---
 
@@ -290,4 +291,7 @@ The example numbers are illustrative shapes, not results. Errors follow RFC 9457
 - **M1, data source:** the six-month CSVs have no CO₂, so we switched to the per-BA workbook, which needs no API key (ADR-001 revised).
 - **M1, publication lag measured:** the workbook served around 17:12 UTC on day D holds CO₂ through local D-1 and the demand forecast through local D. The availability rules in `ml/availability.py` encode exactly this.
 - **M1, weather archive:** Open-Meteo previous-runs data is complete from about 2024-02. Training therefore starts 2024-02-01, and 2023 is used only for lag features. Runs 1, 2 and 3 days old are stored, and a 6 h publication buffer picks which run is legal for each horizon.
+- **M2, calibration:** the first backtest under-covered (56 % vs 80 %) and was biased under drift, so we added recency weighting and split-conformal calibration (ADR-006).
+- **M2, eval fixture:** grown from 60 days to 24 months after the gate showed a cold-start weakness.
+- **M2, feature:** weather *deltas* against the reference day were added, so the model sees "tomorrow vs the day being copied".
 - **M1, migrations:** we use plain-SQL migrations with a `schema_migrations` table instead of Alembic, because one schema file doesn't justify an ORM migration tool.

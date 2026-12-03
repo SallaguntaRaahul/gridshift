@@ -1,3 +1,4 @@
+import itertools
 from pathlib import Path
 
 import numpy as np
@@ -85,7 +86,7 @@ def test_month_chunks_cover_range_without_overlap() -> None:
     chunks = month_chunks("2024-01-01", "2025-02-15", months=6)
     assert chunks[0] == ("2024-01-01", "2024-06-30")
     assert chunks[-1][1] == "2025-02-15"
-    for (_, a_end), (b_start, _) in zip(chunks, chunks[1:], strict=False):
+    for (_, a_end), (b_start, _) in itertools.pairwise(chunks):
         assert pd.Timestamp(b_start) - pd.Timestamp(a_end) == pd.Timedelta(days=1)
 
 

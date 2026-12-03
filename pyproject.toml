@@ -41,7 +41,10 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["integration: needs Postgres (testcontainers or GRIDSHIFT_TEST_DATABASE_URL)"]
+markers = [
+  "integration: needs Postgres (testcontainers or GRIDSHIFT_TEST_DATABASE_URL)",
+  "eval: model-quality gate on a frozen real-data fixture",
+]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning:testcontainers.*"]
 

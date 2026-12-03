@@ -13,3 +13,5 @@ htmlcov/
 .ruff_cache/
 web/node_modules/
 web/dist/
+.DS_Store
+data/.metadata_never_index

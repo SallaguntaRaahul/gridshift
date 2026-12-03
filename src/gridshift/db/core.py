@@ -99,7 +99,7 @@ def _seed_regions(conn: Connection) -> None:
 
 def _records(df: pd.DataFrame, cols: Sequence[str]) -> list[dict[str, Any]]:
     sub = df[list(cols)].astype(object).where(df[list(cols)].notna(), None)
-    recs = sub.to_dict(orient="records")
+    recs: list[dict[str, Any]] = [{str(k): v for k, v in r.items()} for r in sub.to_dict(orient="records")]
     for rec in recs:
         for k, v in rec.items():
             if isinstance(v, np.generic):
@@ -198,7 +198,8 @@ def freshness(engine: Engine) -> dict[str, dict[str, Any]]:
     sql = text(
         """
         SELECT b.code,
-               (SELECT max(ts_utc) FROM grid_hourly g WHERE g.ba = b.code AND g.intensity_kg_mwh IS NOT NULL) AS data_through,
+               (SELECT max(ts_utc) FROM grid_hourly g
+                 WHERE g.ba = b.code AND g.intensity_kg_mwh IS NOT NULL) AS data_through,
                (SELECT issued_at FROM forecast_run f WHERE f.ba = b.code AND f.is_current) AS forecast_issued_at
         FROM balancing_authority b ORDER BY b.code
         """
